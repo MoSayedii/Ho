@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ببساطة | اختبار الجهاز المركزي للتنظيم والإدارة - محاكي 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF8F1;
+  --paper-line:#E6E0CE;
+  --card:#FFFFFF;
+  --ink:#1D2B28;
+  --ink-soft:#5B6B65;
+  --accent:#1F6F5C;
+  --accent-soft:#E4F0EC;
+  --margin:#C1443A;
+  --gold:#C99A3B;
+  --good:#1F6F5C;
+  --bad:#C1443A;
+  --shadow: 0 10px 30px rgba(29,43,40,.08);
+  --radius: 18px;
+}
+[data-theme="dark"]{
+  --paper:#0E1613;
+  --paper-line:#20302A;
+  --card:#16211D;
+  --ink:#ECE7DA;
+  --ink-soft:#96A39C;
+  --accent:#3FBE9E;
+  --accent-soft:#173029;
+  --margin:#E06A5E;
+  --gold:#D9AE5C;
+  --good:#3FBE9E;
+  --bad:#E06A5E;
+  --shadow: 0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Tajawal',sans-serif;
+  min-height:100vh;
+  transition:background .35s ease,color .35s ease;
+  background-image:
+    linear-gradient(var(--paper-line) 1px, transparent 1px);
+  background-size: 100% 42px;
+}
+h1,h2,h3,.display{font-family:'Cairo',sans-serif;}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 18px 90px;}
+
+/* ===== Header ===== */
+header.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;margin-bottom:26px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:14px;}
+.stamp{
+  width:88px;height:88px;border-radius:50%;
+  border:3px dashed var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:900;font-size:18px;
+  color:var(--accent);flex:none;transform:rotate(-6deg);
+  background:var(--accent-soft);
+}
+.brand-text .name{font-family:'Cairo',sans-serif;font-weight:900;font-size:26px;line-height:1.1;}
+.brand-text .by{font-size:12.5px;color:var(--ink-soft);margin-top:3px;}
+.top-actions{display:flex;gap:10px;align-items:center;}
+.icon-btn{
+  width:44px;height:44px;border-radius:50%;border:1.5px solid var(--paper-line);
+  background:var(--card);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:var(--shadow);transition:.2s;font-size:19px;
+}
+.icon-btn:hover{transform:translateY(-2px);}
+
+/* ===== Home grid ===== */
+.hero{
+  text-align:center;margin:10px 0 34px;
+}
+.hero-logo{
+  width:clamp(140px,22vw,220px);height:clamp(140px,22vw,220px);
+  border-radius:50%;margin:0 auto 22px;
+  border:4px dashed var(--accent);
+  background:var(--accent-soft);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:900;
+  font-size:clamp(26px,4vw,42px);color:var(--accent);
+  transform:rotate(-4deg);box-shadow:var(--shadow);
+}
+.hero .eyebrow{
+  display:inline-block;font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;
+  color:var(--accent);background:var(--accent-soft);padding:6px 16px;border-radius:30px;
+  letter-spacing:.5px;margin-bottom:14px;
+}
+.hero h1{font-size:clamp(26px,4vw,38px);margin:0 0 10px;font-weight:900;}
+.hero p{color:var(--ink-soft);max-width:560px;margin:0 auto;font-size:15.5px;line-height:1.9;}
+
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;
+}
+.full-exam-banner{
+  background:linear-gradient(135deg,var(--ink),var(--accent));
+  color:#fff;border-radius:20px;padding:26px 28px;margin-bottom:28px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  border-inline-end:6px solid var(--gold);
+}
+.full-exam-banner .txt h2{margin:0 0 8px;font-size:22px;}
+.full-exam-banner .txt p{margin:0;font-size:14px;opacity:.9;line-height:1.9;max-width:520px;}
+.full-exam-banner .btn{width:auto;background:var(--gold);color:var(--ink);padding:14px 26px;flex:none;}
+.card{
+  position:relative;background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:24px 22px 22px;overflow:hidden;
+  border-inline-end:5px solid var(--margin);
+  transition:.25s;
+}
+.card:hover{transform:translateY(-4px);}
+.card .tag{
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:12px;color:var(--gold);
+  letter-spacing:.5px;margin-bottom:8px;
+}
+.card h3{margin:0 0 8px;font-size:20px;font-weight:800;}
+.card .meta{color:var(--ink-soft);font-size:13.5px;margin-bottom:18px;display:flex;gap:14px;}
+.card .meta span{display:flex;align-items:center;gap:5px;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:15px;
+  padding:12px 20px;border-radius:12px;border:none;cursor:pointer;
+  background:var(--accent);color:#fff;transition:.2s;width:100%;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.btn.ghost{background:transparent;border:2px solid var(--accent);color:var(--accent);}
+.btn.small{width:auto;padding:10px 18px;font-size:13.5px;}
+
+/* ===== Quiz screen ===== */
+.quiz-head{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap;
+}
+.quiz-title{font-family:'Cairo',sans-serif;font-weight:900;font-size:20px;}
+.progress-wrap{flex:1;min-width:180px;}
+.progress-bar{height:8px;background:var(--paper-line);border-radius:20px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--accent);border-radius:20px;transition:width .3s;}
+.progress-label{font-size:12.5px;color:var(--ink-soft);margin-top:6px;}
+
+.timer{
+  position:relative;width:64px;height:64px;flex:none;
+}
+.timer svg{transform:rotate(-90deg);width:64px;height:64px;}
+.timer circle{fill:none;stroke-width:6;}
+.timer .bg{stroke:var(--paper-line);}
+.timer .fg{stroke:var(--good);stroke-linecap:round;transition:stroke-dashoffset 1s linear, stroke .3s;}
+.timer .num{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:17px;
+}
+
+.q-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:30px 26px;border-inline-end:6px solid var(--margin);position:relative;margin-bottom:20px;
+}
+.q-num{
+  font-family:'Cairo',sans-serif;font-weight:900;color:var(--gold);font-size:13px;margin-bottom:10px;
+  letter-spacing:.5px;
+}
+.q-text{font-size:19px;font-weight:700;line-height:1.85;margin-bottom:24px;}
+.options{display:grid;gap:12px;}
+.opt{
+  display:flex;align-items:center;gap:12px;text-align:right;
+  padding:14px 16px;border-radius:12px;border:1.6px solid var(--paper-line);
+  background:var(--paper);cursor:pointer;font-size:15.5px;font-weight:500;transition:.15s;
+}
+.opt:hover{border-color:var(--accent);}
+.opt .bullet{
+  width:26px;height:26px;border-radius:50%;border:1.6px solid var(--ink-soft);
+  display:flex;align-items:center;justify-content:center;flex:none;font-size:12.5px;
+  font-family:'Cairo',sans-serif;font-weight:800;color:var(--ink-soft);
+}
+.opt.correct{background:var(--accent-soft);border-color:var(--good);}
+.opt.correct .bullet{background:var(--good);border-color:var(--good);color:#fff;}
+.opt.wrong{background:rgba(193,68,58,.08);border-color:var(--bad);}
+.opt.wrong .bullet{background:var(--bad);border-color:var(--bad);color:#fff;}
+.opt.disabled{cursor:default;}
+
+.explain{
+  margin-top:20px;padding:16px 18px;border-radius:12px;background:var(--accent-soft);
+  border-inline-start:4px solid var(--accent);font-size:14.5px;line-height:1.9;
+  display:none;
+}
+.explain b{font-family:'Cairo',sans-serif;color:var(--accent);}
+.explain.show{display:block;}
+
+.quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;}
+.quit-link{color:var(--ink-soft);font-size:13.5px;cursor:pointer;text-decoration:underline;}
+
+/* ===== Break / intermission screen (between chained exams) ===== */
+.break-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:44px 26px;text-align:center;border-inline-end:6px solid var(--gold);
+}
+.break-card .badge{
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:13px;color:var(--gold);
+  background:var(--accent-soft);display:inline-block;padding:6px 16px;border-radius:30px;margin-bottom:18px;
+}
+.break-card h2{margin:0 0 10px;font-size:24px;}
+.break-card .prev-score{color:var(--ink-soft);font-size:14.5px;margin-bottom:26px;}
+.break-ring{
+  width:150px;height:150px;position:relative;margin:0 auto 22px;
+}
+.break-ring svg{transform:rotate(-90deg);width:150px;height:150px;}
+.break-ring circle{fill:none;stroke-width:9;}
+.break-ring .bg{stroke:var(--paper-line);}
+.break-ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset 1s linear;}
+.break-ring .num{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:900;font-size:38px;
+}
+.break-card .next-title{font-family:'Cairo',sans-serif;font-weight:800;font-size:17px;margin-bottom:6px;}
+.break-card .mandatory{font-size:12.5px;color:var(--ink-soft);}
+
+/* ===== Results ===== */
+.results{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:36px 26px;text-align:center;border-inline-end:6px solid var(--margin);
+}
+.score-stamp{
+  width:150px;height:150px;border-radius:50%;margin:0 auto 20px;
+  border:4px dashed var(--gold);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;transform:rotate(-4deg);
+  font-family:'Cairo',sans-serif;
+}
+.score-stamp .pct{font-size:36px;font-weight:900;color:var(--accent);}
+.score-stamp .word{font-size:13px;font-weight:800;color:var(--gold);margin-top:2px;}
+.stats-row{display:flex;justify-content:center;gap:26px;margin:22px 0 30px;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat .n{font-family:'Cairo',sans-serif;font-weight:900;font-size:24px;}
+.stat .l{font-size:12.5px;color:var(--ink-soft);}
+.stat.good .n{color:var(--good);}
+.stat.bad .n{color:var(--bad);}
+.res-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;}
+.res-actions .btn{width:auto;padding:13px 26px;}
+
+.review{margin-top:34px;text-align:right;}
+.review h3{font-family:'Cairo',sans-serif;margin-bottom:14px;}
+.rev-item{
+  background:var(--paper);border-radius:12px;padding:16px 18px;margin-bottom:10px;
+  border-inline-end:4px solid var(--paper-line);
+}
+.rev-item.ok{border-inline-end-color:var(--good);}
+.rev-item.no{border-inline-end-color:var(--bad);}
+.rev-item .rq{font-weight:700;margin-bottom:8px;}
+.rev-item .ra{font-size:13.5px;color:var(--ink-soft);margin-bottom:4px;}
+.rev-item .re{font-size:13.5px;line-height:1.8;margin-top:8px;background:var(--card);padding:10px 12px;border-radius:8px;}
+
+.cta-banner{
+  margin-top:32px;background:linear-gradient(135deg,var(--accent),var(--good));
+  color:#fff;border-radius:16px;padding:22px 24px;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;flex-wrap:wrap;text-align:right;
+}
+.cta-banner h4{margin:0 0 6px;font-family:'Cairo',sans-serif;font-size:18px;}
+.cta-banner p{margin:0;font-size:13.5px;opacity:.92;}
+.cta-banner .btn{width:auto;background:#fff;color:var(--accent);padding:12px 22px;}
+
+.contact-prompt{
+  margin-top:32px;background:linear-gradient(135deg,var(--accent),var(--good));
+  color:#fff;border-radius:16px;padding:26px 24px;text-align:center;
+}
+.contact-prompt .cp-question{
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:18px;margin:0 0 6px;
+}
+.contact-prompt .cp-sub{font-size:13.5px;opacity:.92;margin:0 0 18px;}
+.cp-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.cp-actions .btn{width:auto;background:#fff;color:var(--accent);padding:12px 26px;}
+.cp-actions .btn.ghost2{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);}
+.contact-prompt.hidden{display:none !important;}
+
+.score-stamp.pass{border-color:var(--good);}
+.score-stamp.fail{border-color:var(--bad);}
+.score-stamp.pass .pct{color:var(--good);}
+.score-stamp.fail .pct{color:var(--bad);}
+.pass-msg{font-family:'Cairo',sans-serif;font-weight:900;font-size:20px;margin:0 0 6px;}
+.pass-msg.pass{color:var(--good);}
+.pass-msg.fail{color:var(--bad);}
+.farewell{font-size:15px;color:var(--ink-soft);margin:0 0 24px;line-height:1.9;}
+.cat-breakdown{display:grid;gap:10px;text-align:right;margin:0 0 10px;}
+.cat-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--paper);padding:12px 16px;border-radius:12px;border-inline-end:4px solid var(--paper-line);
+}
+.cat-row.ok{border-inline-end-color:var(--good);}
+.cat-row.no{border-inline-end-color:var(--bad);}
+.cat-row .cname{font-weight:700;font-size:14.5px;}
+.cat-row .cpct{font-family:'Cairo',sans-serif;font-weight:900;}
+.cat-row.ok .cpct{color:var(--good);}
+.cat-row.no .cpct{color:var(--bad);}
+
+/* ===== WhatsApp float ===== */
+.wa-float{
+  position:fixed;bottom:22px;left:22px;z-index:50;
+  background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(37,211,102,.45);
+  cursor:pointer;text-decoration:none;transition:.2s;
+}
+.wa-float:hover{transform:scale(1.08);}
+.wa-float svg{width:30px;height:30px;fill:#fff;}
+
+.fab-stack{
+  position:fixed;bottom:22px;left:22px;z-index:50;
+  display:flex;flex-direction:column-reverse;gap:14px;align-items:center;
+}
+.fab-stack .wa-float{position:static;}
+.support-float{
+  background:#2E7BD6;box-shadow:0 8px 22px rgba(46,123,214,.45);
+}
+.fab-label{
+  position:absolute;inset-inline-end:72px;bottom:14px;background:var(--ink);color:var(--paper);
+  font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;padding:8px 14px;
+  border-radius:8px;white-space:normal;width:200px;line-height:1.6;text-align:right;
+  opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow);
+}
+.wa-float:hover .fab-label{opacity:1;}
+
+.home-float{
+  position:fixed;bottom:22px;right:22px;z-index:50;
+  background:var(--card);color:var(--accent);width:60px;height:60px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+  cursor:pointer;border:2px solid var(--accent);font-size:26px;transition:.2s;
+}
+.home-float:hover{transform:scale(1.08);background:var(--accent);color:#fff;}
+
+footer{
+  text-align:center;color:var(--ink-soft);font-size:12.5px;margin-top:50px;
+}
+
+.hidden{display:none !important;}
+
+@media(max-width:560px){
+  .q-text{font-size:16.5px;}
+  .card{padding:20px 16px;}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="stamp">ببساطة</div>
+      <div class="brand-text">
+        <div class="name">ببساطة</div>
+        <div class="by">اختبار محاكي — إعداد مستر محمد سيد ومس نورهان ابراهيم</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="icon-btn" id="themeBtn" title="الوضع الليلي / النهاري">🌙</div>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <section id="homeView">
+    <div class="hero">
+      <div class="hero-logo">ببساطة</div>
+      <span class="eyebrow">مراجعة ما قبل اختبار الجهاز المركزي - محاكي 2</span>
+      <h1>اختبر نفسك محورًا محورًا</h1>
+      <p>اختر أحد محاور اختبار الجهاز المركزي للتنظيم والإدارة وابدأ اختبارًا محاكيًا لأسئلته، لكل سؤال 30 ثانية فقط، مع تصحيح تلقائي وشرح فوري لكل إجابة.</p>
+    </div>
+
+    <div class="full-exam-banner">
+      <div class="txt">
+        <h2>🏆 الاختبار الشامل المرتبط (كل المحاور)</h2>
+        <p>تجربة الامتحان الحقيقي: تنتقل تلقائيًا من محور إلى المحور التالي (رياضيات، علوم وإحصاء، لغة عربية، تربية وعلم نفس، حاسب آلي)، مع فاصل إجباري 10 ثوانٍ فقط بين كل محور والذي يليه. في النهاية تظهر نتيجتك الإجمالية على كل الأسئلة، ويلزم الحصول على 75% فأكثر لاجتياز الاختبار الشامل.</p>
+      </div>
+      <button class="btn" id="startFullExamBtn">ابدأ الاختبار الشامل الآن</button>
+    </div>
+
+    <div class="grid" id="cardsGrid"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quizView" class="hidden">
+    <div class="quiz-head">
+      <div>
+        <div class="quiz-title" id="quizTitle"></div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-label" id="progressLabel"></div>
+        </div>
+      </div>
+      <div class="timer">
+        <svg viewBox="0 0 64 64">
+          <circle class="bg" cx="32" cy="32" r="27"></circle>
+          <circle class="fg" id="timerRing" cx="32" cy="32" r="27"></circle>
+        </svg>
+        <div class="num" id="timerNum">30</div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num" id="qNum">السؤال ١ من ٣٠</div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+      <div class="explain" id="qExplain"></div>
+    </div>
+
+    <div class="quiz-actions">
+      <span class="quit-link" id="quitLink">إنهاء الاختبار والعودة للرئيسية</span>
+      <button class="btn small" id="nextBtn" style="display:none;">السؤال التالي ←</button>
+    </div>
+  </section>
+
+  <!-- BREAK / INTERMISSION (chained exam only) -->
+  <section id="breakView" class="hidden">
+    <div class="break-card">
+      <span class="badge">فاصل إجباري بين المحاور</span>
+      <h2>أحسنت! أنهيت هذا الدرس 👏</h2>
+      <div class="prev-score" id="breakPrevScore"></div>
+      <div class="break-ring">
+        <svg viewBox="0 0 150 150">
+          <circle class="bg" cx="75" cy="75" r="65"></circle>
+          <circle class="fg" id="breakRing" cx="75" cy="75" r="65"></circle>
+        </svg>
+        <div class="num" id="breakNum">60</div>
+      </div>
+      <div class="next-title" id="breakNextTitle"></div>
+      <div class="mandatory" style="margin-bottom:6px;">🕌 صلِّ على النبي محمد ﷺ</div>
+      <div class="mandatory">خذ نفسًا واسترح قليلًا... سيبدأ الدرس التالي تلقائيًا ولا يمكن تخطي هذا الفاصل.</div>
+    </div>
+  </section>
+
+  <!-- FINAL COMBINED RESULTS (chained exam only) -->
+  <section id="finalView" class="hidden">
+    <div class="results">
+      <div class="score-stamp" id="finalStamp">
+        <div class="pct" id="finalPct">0%</div>
+        <div class="word" id="finalWord">النتيجة الإجمالية</div>
+      </div>
+      <div class="pass-msg" id="finalPassMsg"></div>
+      <div class="stats-row">
+        <div class="stat good"><div class="n" id="finalCorrect">0</div><div class="l">إجابات صحيحة</div></div>
+        <div class="stat bad"><div class="n" id="finalWrong">0</div><div class="l">إجابات خاطئة</div></div>
+        <div class="stat"><div class="n" id="finalTotal">0</div><div class="l">إجمالي الأسئلة</div></div>
+      </div>
+
+      <div class="cat-breakdown" id="finalBreakdown"></div>
+
+      <p class="farewell">صفحة ببساطة تتمنى لكم دوام التوفيق 🌿</p>
+
+      <div class="res-actions">
+        <button class="btn small" id="retryFullBtn">إعادة الاختبار الشامل</button>
+        <button class="btn small ghost" id="homeFromFinalBtn">العودة للرئيسية</button>
+      </div>
+
+      <div class="contact-prompt" id="contactPromptFinal">
+        <p class="cp-question">هل تريد التواصل مع مستر محمد سيد للاشتراك في المعسكر؟</p>
+        <p class="cp-sub">اشتراك 100ج فقط لجميع الملفات والاختبارات الخاصة بصفحة ببساطة</p>
+        <div class="cp-actions">
+          <a class="btn" id="ctaWaFinal" href="#" target="_blank">نعم، أريد التواصل والاشتراك</a>
+          <button class="btn ghost2" id="ctaNoThanksFinal">لا شكرًا</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="resultsView" class="hidden">
+    <div class="results">
+      <div class="score-stamp">
+        <div class="pct" id="scorePct">0%</div>
+        <div class="word" id="scoreWord">نتيجتك</div>
+      </div>
+      <h2 id="resTitle" style="font-family:'Cairo',sans-serif;"></h2>
+      <div class="stats-row">
+        <div class="stat good"><div class="n" id="statCorrect">0</div><div class="l">إجابات صحيحة</div></div>
+        <div class="stat bad"><div class="n" id="statWrong">0</div><div class="l">إجابات خاطئة</div></div>
+        <div class="stat"><div class="n" id="statSkip">0</div><div class="l">بدون إجابة</div></div>
+      </div>
+      <div class="res-actions">
+        <button class="btn small" id="retryBtn">إعادة هذا الاختبار</button>
+        <button class="btn small ghost" id="homeBtn">العودة للرئيسية</button>
+      </div>
+
+      <div class="review" id="reviewList"></div>
+
+      <div class="contact-prompt" id="contactPrompt">
+        <p class="cp-question">هل تريد التواصل مع مستر محمد سيد للاشتراك في المعسكر؟</p>
+        <p class="cp-sub">اشتراك 100ج فقط لجميع الملفات والاختبارات الخاصة بصفحة ببساطة</p>
+        <div class="cp-actions">
+          <a class="btn" id="ctaWa" href="#" target="_blank">نعم، أريد التواصل والاشتراك</a>
+          <button class="btn ghost2" id="ctaNoThanks">لا شكرًا</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>صفحة ببساطة — إعداد مستر محمد سيد ومس نورهان ابراهيم © جميع الحقوق محفوظة</footer>
+</div>
+
+<div class="fab-stack">
+  <a class="wa-float" id="waFloat" href="#" target="_blank" title="تواصل معنا على واتساب">
+    <span class="fab-label">اشترك في المعسكر بـ 100ج لكل الملفات والاختبارات</span>
+    <svg viewBox="0 0 32 32"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.7 4.607 1.902 6.47L4 29l7.72-1.87A11.93 11.93 0 0 0 16 27c6.628 0 12-5.373 12-12S22.629 3 16.001 3zm0 21.8c-1.98 0-3.82-.58-5.37-1.58l-.385-.24-4.58 1.11 1.13-4.47-.25-.4A9.77 9.77 0 0 1 5.2 15c0-5.96 4.84-10.8 10.8-10.8S26.8 9.04 26.8 15 21.96 24.8 16 24.8zm5.98-8.1c-.33-.17-1.94-.96-2.24-1.07-.3-.11-.52-.17-.73.17-.22.33-.85 1.07-1.04 1.29-.19.22-.38.24-.71.08-.33-.17-1.4-.51-2.66-1.63-.98-.87-1.65-1.95-1.84-2.28-.19-.33-.02-.5.15-.67.15-.15.33-.38.5-.58.17-.19.22-.33.33-.55.11-.22.06-.42-.03-.58-.08-.17-.73-1.75-1-2.4-.26-.62-.53-.54-.73-.55h-.62c-.22 0-.58.08-.88.42-.3.33-1.15 1.12-1.15 2.75s1.18 3.2 1.34 3.42c.17.22 2.32 3.55 5.63 4.98.79.34 1.4.55 1.88.7.79.25 1.51.21 2.08.13.63-.1 1.94-.79 2.22-1.56.28-.77.28-1.42.19-1.56-.08-.14-.3-.22-.63-.39z"/></svg>
+  </a>
+  <a class="wa-float support-float" id="supportFloat" href="#" target="_blank" title="إرسال رسالة دعم لمستر محمد سيد">
+    <span class="fab-label">إرسال رسالة دعم لمستر محمد سيد</span>
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.03 2 11c0 2.25 1 4.27 2.62 5.83L4 22l5.44-1.43C10.24 20.85 11.1 21 12 21c5.52 0 10-4.03 10-9s-4.48-10-10-10zm0 2c4.41 0 8 3.59 8 8s-3.59 7-8 7c-.86 0-1.68-.14-2.44-.4l-.42-.14-2.98.78.8-2.86-.27-.42C6.14 15.06 5.5 13.6 5.5 12c0-4.41 2.09-8 6.5-8z"/></svg>
+  </a>
+</div>
+
+<div class="home-float" id="homeFloat" title="العودة للصفحة الرئيسية">🏠</div>
+
+<script>
+const WA_NUMBER = "201505191893";
+const SUPPORT_NUMBER = "201063657404";
+const waLink = (msg, num=WA_NUMBER) => `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+document.getElementById('waFloat').href = waLink("أنا مدرّس/ة وأريد الاشتراك في معسكر ببساطة باشتراك 100 جنيه لجميع الملفات والاختبارات الخاصة بصفحة ببساطة");
+document.getElementById('ctaWa').href = waLink("عايز أشترك في معسكر ببساطة باشتراك 100 جنيه لجميع الملفات والاختبارات الخاصة بصفحة ببساطة");
+document.getElementById('ctaWaFinal').href = waLink("عايز أشترك في معسكر ببساطة باشتراك 100 جنيه لجميع الملفات والاختبارات الخاصة بصفحة ببساطة");
+document.getElementById('supportFloat').href = waLink("السلام عليكم مستر محمد سيد، أريد إرسال رسالة دعم بخصوص اختبار ببساطة الإلكتروني", SUPPORT_NUMBER);
+
+/* ================= HOME FLOAT (works from anywhere) ================= */
+document.getElementById('homeFloat').addEventListener('click', ()=>{
+  clearInterval(state.timer);
+  clearInterval(state.breakTimer);
+  fullExamSession = null;
+  quizView.classList.add('hidden');
+  resultsView.classList.add('hidden');
+  breakView.classList.add('hidden');
+  finalView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+});
+
+/* ================= VOICE MESSAGES ================= */
+function speakText(text){
+  if(!('speechSynthesis' in window)) return;
+  try{
+    const msg = new SpeechSynthesisUtterance(text);
+    const arVoice = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('ar'));
+    if(arVoice) msg.voice = arVoice;
+    msg.lang = 'ar-SA';
+    msg.rate = 0.95;
+    msg.pitch = 1;
+    window.speechSynthesis.speak(msg);
+  }catch(e){ /* speech not supported, ignore silently */ }
+}
+
+let welcomed = false;
+function playWelcome(){
+  if(welcomed) return;
+  welcomed = true;
+  speakText("أهلاً بكم في صفحة ببساطة، بيتكم الثاني");
+}
+window.addEventListener('load', ()=>{
+  // Voices sometimes load asynchronously
+  if(window.speechSynthesis && window.speechSynthesis.getVoices().length===0){
+    window.speechSynthesis.addEventListener('voiceschanged', playWelcome, {once:true});
+  }
+  playWelcome();
+});
+// Fallback: some browsers block audio before user interaction — play on first touch/click
+document.addEventListener('click', playWelcome, {once:true});
+document.addEventListener('touchstart', playWelcome, {once:true});
+
+/* ================= THEME ================= */
+const themeBtn = document.getElementById('themeBtn');
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+  try{ window.__theme = t; }catch(e){}
+}
+setTheme('light');
+themeBtn.addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  setTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+/* ================= DATA ================= */
+const CATEGORIES = [
+  {id:"riyadhat2", tag:"محور 01", title:"الرياضيات", icon:"🔢"},
+  {id:"oloom2", tag:"محور 02", title:"العلوم والإحصاء", icon:"🧪"},
+  {id:"lugha2", tag:"محور 03", title:"اللغة العربية", icon:"📝"},
+  {id:"tarbeya2", tag:"محور 04", title:"التربية وعلم النفس", icon:"🎓"},
+  {id:"hasib2", tag:"محور 05", title:"الحاسب الآلي", icon:"💻"},
+];
+
+const QUESTIONS = {
+
+riyadhat2:[
+{q:"أي من التعبيرات التالية يمثل العبارة: (مربع العدد x مضروبًا في 3 يقل عن 5)؟",options:["0<3x²<5","3x²>5","3x²=5","3x²≤0"],c:0,e:"العبارة تعني أن 3 أمثال مربع العدد x أكبر من الصفر (لأن المربع لا يكون سالبًا) وأصغر من 5، أي 0<3x²<5."},
+{q:"ما درجة الحد الجبري (-2xy²)؟",options:["من الدرجة الثالثة","من الدرجة الأولى","من الدرجة الثانية","من الدرجة الرابعة"],c:0,e:"درجة الحد الجبري تساوي مجموع أسس متغيراته: أس x=1 وأس y=2، فمجموعهما = 3، أي من الدرجة الثالثة."},
+{q:"أوجد ناتج الضرب: (-2x²y) × (xy²z)؟",options:["-2x³y³z","2x³y³z","-2x²y²z","-2x³y²z"],c:0,e:"نضرب المعاملات: -2×1=-2، ونجمع أسس المتغيرات المتشابهة: x²×x=x³، y×y²=y³، وz تبقى كما هي، فالناتج -2x³y³z."},
+{q:"عمر الأب ثلاثة أمثال عمر ابنه، وكان عمر الابن 15 سنة. فما عمر الأب؟",options:["45 سنة","30 سنة","50 سنة","40 سنة"],c:0,e:"عمر الأب = 3 × عمر الابن = 3 × 15 = 45 سنة."},
+{q:"أعطى أب ابنه الأول ثلث ماله فكان نصيبه 2250 جنيهًا، ثم وزّع باقي المال بين ابنيه الثاني والثالث بنسبة 2:3. فما نصيب الابن الثاني؟",options:["1800 جنيه","1500 جنيه","2000 جنيه","2700 جنيه"],c:0,e:"إجمالي المال = 2250×3 = 6750 جنيهًا، والباقي بعد نصيب الأول = 6750-2250 = 4500 جنيهًا، ويُقسَّم بنسبة 2:3 (5 أجزاء)، فنصيب الثاني = 4500×(2/5) = 1800 جنيهًا."},
+{q:"باع تاجر سلعة بمبلغ 23000 جنيه محققًا ربحًا قدره 15% من سعر الشراء. فما سعر الشراء الأصلي؟",options:["20000 جنيه","19550 جنيه","21000 جنيه","19000 جنيه"],c:0,e:"سعر البيع = سعر الشراء × 1.15، إذن سعر الشراء = 23000 ÷ 1.15 = 20000 جنيه."},
+{q:"أي الأشكال الرباعية التالية يكون قطراه متعامدين دائمًا؟",options:["المعين","المستطيل","متوازي الأضلاع العادي","شبه المنحرف العادي"],c:0,e:"من خواص المعين أن قطريه متعامدان دائمًا، بعكس المستطيل ومتوازي الأضلاع العادي وشبه المنحرف العادي."},
+{q:"كم عددًا من رقمين مختلفين (بدون تكرار) يمكن تكوينه من الأرقام 1، 2، 3، 4؟",options:["12","16","8","6"],c:0,e:"عدد الاختيارات للرقم الأول 4، وللرقم الثاني (بدون تكرار) 3، فالناتج = 4×3 = 12 عددًا."},
+{q:"عدد محاور تماثل شبه المنحرف العادي (غير متساوي الساقين) هو؟",options:["0","1","2","لا نهائي"],c:0,e:"شبه المنحرف العادي (غير متساوي الساقين) ليس له أي محور تماثل."},
+{q:"أي الكسور التالية أصغر: 1/5 أم 3/10 أم 5/8 أم 2/9؟",options:["1/5","3/10","5/8","2/9"],c:0,e:"بتحويلها لكسور عشرية: 1/5=0.2 ، 3/10=0.3 ، 5/8=0.625 ، 2/9≈0.22، فأصغرها 1/5."},
+{q:"إذا كانت x = -2، y = 3، فأوجد ناتج 3x² + 5y؟",options:["27","7","1","-27"],c:0,e:"3×(-2)²+5×3 = 3×4+15 = 12+15 = 27."},
+{q:"مجموع ثلاثة أعداد زوجية متتالية يساوي 90. أوجد أصغرها؟",options:["28","26","30","24"],c:0,e:"بفرض الأعداد س، س+2، س+4: 3س+6=90 ⇒ س=28، وهو أصغرها."},
+{q:"أي الحدود الجبرية التالية يُعد مشابهًا (له نفس المتغيرات ونفس الأسس) للحد الجبري 4xy؟",options:["xy","7x²","-2xy²","9x"],c:0,e:"الحد المشابه يجب أن يحتوي على نفس المتغيرات بنفس الأسس (x أس1، y أس1)، وهذا ينطبق على xy فقط."},
+{q:"ما قياس الزاوية المتممة لزاوية قياسها 30°؟",options:["60°","50°","110°","30°"],c:0,e:"الزاويتان المتتامتان مجموعهما 90°، فالزاوية الناقصة = 90-30 = 60°."},
+{q:"كم عدد الأعداد الأولية المحصورة بين 1 و50؟",options:["15","14","16","13"],c:0,e:"الأعداد الأولية من 1 إلى 50 هي: 2,3,5,7,11,13,17,19,23,29,31,37,41,43,47، أي 15 عددًا."},
+{q:"كم عدد الأعداد الزوجية المحصورة بين 1 و40؟",options:["20","19","21","18"],c:0,e:"الأعداد الزوجية من 2 إلى 40 هي 20 عددًا (2,4,6,...,40)."},
+{q:"كم عدد الأعداد الفردية المحصورة بين 1 و40؟",options:["20","19","21","18"],c:0,e:"الأعداد الفردية من 1 إلى 39 هي 20 عددًا (1,3,5,...,39)."},
+{q:"ما احتمال ظهور عدد زوجي عند إلقاء حجر نرد منتظم مرة واحدة؟",options:["1/2","1/3","1/6","2/3"],c:0,e:"الأعداد الزوجية على النرد هي 2،4،6 أي 3 من أصل 6، فالاحتمال = 3/6 = 1/2."},
+{q:"ما احتمال ظهور عدد فردي عند إلقاء حجر نرد منتظم مرة واحدة؟",options:["1/2","1/3","1/6","2/3"],c:0,e:"الأعداد الفردية على النرد هي 1،3،5 أي 3 من أصل 6، فالاحتمال = 3/6 = 1/2."},
+{q:"حصان يأكل 12 كيلوجرامًا من العلف كل 3 أيام. فكم كيلوجرامًا سيأكل خلال 15 يومًا بنفس المعدل؟",options:["60 كجم","45 كجم","36 كجم","75 كجم"],c:0,e:"معدل الأكل = 12÷3 = 4 كجم/يوم، وفي 15 يومًا = 4×15 = 60 كجم."},
+{q:"كم عدد الأعداد الأولية المحصورة بين 1 و30؟",options:["10","9","11","8"],c:0,e:"الأعداد الأولية من 1 إلى 30 هي: 2,3,5,7,11,13,17,19,23,29، أي 10 أعداد."},
+{q:"كم عدد الأعداد التي تُعد مكعبات كاملة لعدد صحيح وتقع بين 1 و100 (شاملة الطرفين)؟",options:["4","3","5","2"],c:0,e:"المكعبات الكاملة بين 1 و100 هي: 1، 8، 27، 64، أي 4 أعداد (لأن 5³=125 يتجاوز 100)."},
+{q:"كم عدد الأعداد التي تُعد مربعات كاملة وتقع بين 1 و100 (شاملة الطرفين)؟",options:["10","9","11","8"],c:0,e:"المربعات الكاملة بين 1 و100 هي: 1,4,9,16,25,36,49,64,81,100، أي 10 أعداد."},
+{q:"عددان موجبان الفرق بينهما 20 وحاصل ضربهما 800. أوجد مجموعهما؟",options:["60","50","70","80"],c:0,e:"بفرض العددين س، ص حيث س-ص=20 وس×ص=800، بالحل نجد س=40 وص=20، ومجموعهما = 60."},
+{q:"ما الوسيط للقيم التالية: 25، 23، 17، 13، 11، 15، 19؟",options:["17","15","19","13"],c:0,e:"بترتيب القيم تصاعديًا: 11,13,15,17,19,23,25، والوسيط هو القيمة الوسطى (الرابعة) = 17."},
+{q:"إذا كانت c=3، b=5، a=7، فأوجد قيمة a²+b²-ac-bc+c²؟",options:["47","37","57","43"],c:0,e:"49+25-21-15+9 = 47 (حيث a²=49، b²=25، ac=21، bc=15، c²=9)."},
+{q:"أي المجموعات التالية تحتوي على حدود جبرية متشابهة بالكامل (نفس المتغير ونفس الأس)؟",options:["7x , 9x , 2x","3x , 4y","7x , 2xy","9x , 4y"],c:0,e:"الحدود المتشابهة يجب أن تحتوي على نفس المتغير بنفس الأس، وهذا ينطبق فقط على 7x، 9x، 2x."},
+{q:"ما القيمة المكانية للرقم (5) في العدد 523؟",options:["500","50","5","5000"],c:0,e:"الرقم 5 يقع في خانة المئات في العدد 523، فقيمته المكانية = 500."},
+{q:"ما القيمة المكانية للرقم (7) في العدد 271؟",options:["70","700","7","7000"],c:0,e:"الرقم 7 يقع في خانة العشرات في العدد 271، فقيمته المكانية = 70."},
+{q:"ما الوسيط للأعداد: 2، 3، 4، 5، 6، 7، 8، 9؟",options:["5.5","5","6","4.5"],c:0,e:"عدد القيم زوجي (8 قيم)، فالوسيط = متوسط القيمتين الوسطيتين (5 و6) = 5.5."},
+{q:"ما الوسيط للأعداد الصحيحة من 1 إلى 50؟",options:["25.5","25","26","24.5"],c:0,e:"عدد القيم زوجي (50 قيمة)، فالوسيط = متوسط القيمتين الوسطيتين (25 و26) = 25.5."},
+{q:"3 متر و200 سم = ...... سم؟",options:["500 سم","320 سم","230 سم","302 سم"],c:0,e:"3 متر = 300 سم، فيكون المجموع = 300+200 = 500 سم."},
+{q:"في العدد 9.02، يقع الرقم صفر في خانة؟",options:["الأعشار","الآحاد","المئات","الأعداد الصحيحة"],c:0,e:"في الأعداد العشرية، أول رقم بعد الفاصلة العشرية يقع في خانة الأعشار، وهنا الرقم صفر."},
+{q:"عدد محاور تماثل المعين هو؟",options:["2","1","4","0"],c:0,e:"للمعين محوران للتماثل وهما قطراه."},
+{q:"عدد محاور تماثل متوازي الأضلاع العادي هو؟",options:["0","1","2","4"],c:0,e:"متوازي الأضلاع العادي (غير المستطيل أو المعين) ليس له أي محور تماثل."},
+{q:"مستطيل محيطه 54 سم وطوله 12 سم، فما عرضه؟",options:["15 سم","13 سم","17 سم","10 سم"],c:0,e:"محيط المستطيل = 2×(الطول+العرض) ⇒ 54=2×(12+العرض) ⇒ 27=12+العرض ⇒ العرض=15 سم."},
+{q:"مستطيل محيطه 28 سم وطوله 6 سم، فما عرضه؟",options:["8 سم","6 سم","10 سم","4 سم"],c:0,e:"محيط المستطيل = 2×(الطول+العرض) ⇒ 28=2×(6+العرض) ⇒ 14=6+العرض ⇒ العرض=8 سم."},
+{q:"كم عددًا من الأعداد المحصورة بين 350 و600 (شاملة الطرفين) يقبل القسمة على 7؟",options:["36","35","37","34"],c:0,e:"أول مضاعف لـ7 هو 350 وآخر مضاعف هو 595، فعدد المضاعفات = (595-350)/7 + 1 = 36."},
+{q:"ما الرقمان التاليان في المتتالية: 15، 18، 21، 24، ...، ...؟",options:["27 و30","26 و28","25 و28","28 و31"],c:0,e:"المتتالية تزيد بمقدار 3 في كل مرة، فالرقمان التاليان هما 24+3=27 ثم 27+3=30."},
+{q:"متوازي مستطيلات أبعاده 3x، 5x²، 7x³. أوجد حجمه؟",options:["105x⁶","15x⁶","105x⁵","35x⁶"],c:0,e:"حجم متوازي المستطيلات = حاصل ضرب أبعاده الثلاثة = 3x×5x²×7x³ = (3×5×7)x^(1+2+3) = 105x⁶."},
+],
+
+oloom2:[
+{q:"ينتج غاز الأكسجين معمليًا من تحلل فوق أكسيد الهيدروجين (ماء الأكسجين) بوجود عامل مساعد هو؟",options:["ثاني أكسيد المنجنيز","كلوريد الصوديوم","كربونات الكالسيوم","أكسيد الحديد"],c:0,e:"ثاني أكسيد المنجنيز (MnO2) يُستخدم كعامل مساعد لتسريع تحلل ماء الأكسجين (H2O2) وإنتاج غاز الأكسجين والماء."},
+{q:"التفاعل الكيميائي هو؟",options:["عملية تتحول فيها مادة أو أكثر إلى مواد جديدة ذات خواص مختلفة","تغير الحالة الفيزيائية للمادة فقط دون تكوين مادة جديدة","انتقال الحرارة بين جسمين فقط","تغير لون المادة فقط دون أي تغير آخر"],c:0,e:"التفاعل الكيميائي يتضمن تكسير روابط وتكوين روابط جديدة ينتج عنها مواد ذات خواص كيميائية مختلفة عن المواد الأصلية."},
+{q:"الرمز الكيميائي لعنصر الزئبق هو؟",options:["Hg","Hy","Me","Zn"],c:0,e:"الرمز الكيميائي لعنصر الزئبق (Mercury) هو Hg، وهو مشتق من الاسم اللاتيني القديم Hydrargyrum."},
+{q:"أي مقاييس النزعة المركزية التالية يتأثر بشدة بالقيم المتطرفة (الشاذة) في البيانات؟",options:["الوسط الحسابي","الوسيط","المنوال","لا شيء مما سبق"],c:0,e:"الوسط الحسابي يعتمد على جميع القيم في حسابه، لذا يتأثر بشدة بالقيم المتطرفة، بعكس الوسيط والمنوال الأكثر ثباتًا أمامها."},
+{q:"الزاويتان المتتامتان (مجموعهما 90°) لابد أن تكونا؟",options:["حادتين (كل منهما أقل من 90°)","منفرجة وحادة","قائمتين","منفرجتين"],c:0,e:"بما أن مجموعهما 90° فقط، فلا يمكن أن تكون أي منهما 90° أو أكبر، لذا يجب أن تكونا زاويتين حادتين."},
+],
+
+lugha2:[
+{q:"الاسم المفرد يُنصب بـ؟",options:["الفتحة","الياء","الكسرة","الألف"],c:0,e:"الاسم المفرد المعرب يُنصب بالفتحة الظاهرة أو المقدرة."},
+{q:"جمع التكسير يُنصب بـ؟",options:["الفتحة","الياء","الكسرة","الواو"],c:0,e:"جمع التكسير يُعرب إعراب الاسم المفرد بالحركات الأصلية، فيُنصب بالفتحة."},
+{q:"في قوله تعالى: (فلا تميلوا كل الميل)، ما إعراب كلمة (كل)؟",options:["مفعول مطلق نائب عن المصدر منصوب","فاعل مرفوع","مفعول به منصوب","حال منصوب"],c:0,e:"(كل) هنا نائب عن المفعول المطلق وهو منصوب وعلامة نصبه الفتحة، وهو مضاف و(الميل) مضاف إليه."},
+],
+
+tarbeya2:[
+{q:"متابعة الطالب أثناء عملية التعلم وحتى بعد انتهائها تُعرف بخاصية؟",options:["الاستمرارية","الشمول","الموضوعية","الصدق"],c:0,e:"الاستمرارية من خصائص التقويم التربوي الجيد، وتعني متابعة المتعلم بشكل مستمر أثناء وبعد عملية التعلم."},
+{q:"الجزء من الشخصية المسؤول عن الضمير الأخلاقي في نظرية التحليل النفسي لفرويد هو؟",options:["الأنا الأعلى (Superego)","الهو (Id)","الأنا (Ego)","اللاشعور"],c:0,e:"الأنا الأعلى (Superego) هو الجزء المسؤول عن القيم الأخلاقية والضمير في نظرية فرويد للشخصية."},
+{q:"إذا كان أحد الطلاب يتغيب باستمرار بسبب ظروف أسرية، فإن الإجراء الإرشادي الصحيح للمعلم هو؟",options:["التواصل مع أسرة الطالب والشؤون الاجتماعية لمعرفة السبب ومساعدته","تجاهل الأمر تمامًا","معاقبته فور عودته دون سؤال","إبلاغ إدارة المدرسة بفصله"],c:0,e:"من أساسيات العمل الإرشادي التواصل مع الأسرة والجهات المعنية لفهم أسباب الغياب وتقديم الدعم المناسب للطالب."},
+{q:"من أبرز فوائد الإرشاد النفسي والتربوي للطالب؟",options:["مساعدته على معرفة ميوله وقدراته وتحسين علاقاته الاجتماعية","حفظ المنهج الدراسي عن ظهر قلب","تقليل عدد الحصص الدراسية","زيادة العبء الدراسي عليه"],c:0,e:"يهدف الإرشاد التربوي إلى مساعدة الطالب على فهم ذاته وقدراته وميوله، وتحسين علاقاته مع من حوله."},
+{q:"من أنواع التقويم (التقييم) التربوي؟",options:["التقويم التشخيصي والتكويني والختامي (النهائي)","التقويم في نهاية العام الدراسي فقط","التقويم الشفهي فقط","لا توجد أنواع مختلفة للتقويم"],c:0,e:"يُصنَّف التقويم التربوي إلى تشخيصي (قبل التعلم)، وتكويني (أثناء التعلم)، وختامي أو نهائي (بعد التعلم)."},
+{q:"الجانب الوجداني (الانفعالي) في الأهداف التربوية يهتم أساسًا بـ؟",options:["المشاعر والاتجاهات والقيم","الحقائق والمعلومات فقط","المهارات الحركية فقط","القدرة على الحفظ فقط"],c:0,e:"المجال الوجداني من مجالات الأهداف التربوية (مع المعرفي والمهاري) يركز على المشاعر والاتجاهات والقيم لدى المتعلم."},
+{q:"عندما يراعي المعلم الفروق الفردية بين طلابه (الضعيف والمتوسط والمتفوق) أثناء الشرح، فإنه يطبق مبدأ؟",options:["مراعاة الفروق الفردية (التعليم المتمايز)","التعليم الجماعي الموحد لجميع المستويات","العقاب الجماعي","تجاهل مستويات الطلاب"],c:0,e:"مراعاة مستويات الطلاب المختلفة أثناء الشرح يُعرف بمبدأ مراعاة الفروق الفردية أو التعليم المتمايز."},
+{q:"من أهم الشروط التي يجب توافرها في المعلم الفعّال؟",options:["الإخلاص والضمير المهني والتفاعل الإيجابي مع الطلاب","الصرامة الزائدة فقط دون تفاعل","الالتزام بالمظهر الخارجي فقط","تقليل التواصل مع الطلاب"],c:0,e:"من أهم صفات المعلم الفعّال: الإخلاص في أداء عمله، والضمير الحي، والتفاعل الإيجابي المستمر مع طلابه."},
+{q:"أي مما يلي لا يُعد من عناصر إدارة الفصل الفعالة؟",options:["الصراع (النزاع) داخل الفصل","التنظيم","التخطيط الجيد للحصة","التحفيز الإيجابي للطلاب"],c:0,e:"الصراع والنزاع داخل الفصل ليسا من عناصر الإدارة الصفية الفعالة، بل من المشكلات التي يجب على المعلم تجنبها أو حلها."},
+{q:"إذا كان أحد الطلاب يواجه صعوبة في استقبال المعلومات رغم أن مستوى ذكائه طبيعي، فمن المرجح أن يكون السبب؟",options:["صعوبة تعلم محددة لديه","انخفاض مستوى الذكاء العام","كثرة الحصص الدراسية","لا يوجد أي سبب محتمل"],c:0,e:"عندما يكون مستوى الذكاء طبيعيًا لكن الطالب يواجه صعوبة في استقبال أو معالجة المعلومات، غالبًا ما يكون السبب صعوبة تعلم محددة (مثل عسر القراءة أو الكتابة)."},
+{q:"من الخصائص النفسية البارزة لمرحلة المراهقة؟",options:["النضج الجنسي والبحث عن الهوية الذاتية","ثبات الشخصية الكامل دون أي تغيرات","الاعتماد الكامل على الوالدين في كل القرارات","عدم الاهتمام بالعلاقات الاجتماعية إطلاقًا"],c:0,e:"تتميز مرحلة المراهقة بالنضج الجنسي والبحث عن الهوية الذاتية والاستقلالية، وهي من أبرز خصائص هذه المرحلة النمائية."},
+],
+
+hasib2:[
+{q:"عند إرفاق صورة برسالة بريد إلكتروني وإرسالها، فإن ذلك أقرب ما يكون شبيهًا بـ؟",options:["إرسال طرد بريدي يحوي شيئًا بداخله","كتابة رسالة نصية فارغة بلا أي محتوى","إجراء مكالمة هاتفية عادية","لا شيء مما سبق"],c:0,e:"إرفاق ملف أو صورة بالبريد الإلكتروني يشبه إرسال طرد بداخله محتوى، بعكس الرسالة النصية العادية الخالية من المرفقات."},
+],
+
+};
+
+/* ================= STATE ================= */
+let state = {
+  catId:null, list:[], idx:0, answers:[], timer:null, timeLeft:30, locked:false
+};
+const TOTAL_TIME = 30;
+
+/* ================= RENDER HOME ================= */
+const cardsGrid = document.getElementById('cardsGrid');
+CATEGORIES.forEach(cat=>{
+  const div = document.createElement('div');
+  div.className='card';
+  div.innerHTML = `
+    <div class="tag">${cat.tag}</div>
+    <h3>${cat.icon} ${cat.title}</h3>
+    <div class="meta">
+      <span>📋 ${QUESTIONS[cat.id].length} سؤال</span>
+      <span>⏱ 30 ثانية / سؤال</span>
+    </div>
+    <button class="btn">ابدأ الاختبار</button>
+  `;
+  div.querySelector('button').addEventListener('click', ()=>startQuiz(cat.id));
+  cardsGrid.appendChild(div);
+});
+
+/* ================= QUIZ LOGIC ================= */
+const homeView = document.getElementById('homeView');
+const quizView = document.getElementById('quizView');
+const resultsView = document.getElementById('resultsView');
+const breakView = document.getElementById('breakView');
+const finalView = document.getElementById('finalView');
+const PASS_THRESHOLD = 75;
+const BREAK_SECONDS = 10;
+
+/* fullExamSession stays alive across multiple startQuiz() calls while chaining categories */
+let fullExamSession = null;
+
+function startFullExam(){
+  fullExamSession = {
+    queue: CATEGORIES.map(c=>c.id),
+    index: 0,
+    overallCorrect: 0,
+    overallTotal: 0,
+    perCat: []
+  };
+  startQuiz(fullExamSession.queue[0]);
+}
+document.getElementById('startFullExamBtn').addEventListener('click', startFullExam);
+
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function buildQuizList(catId){
+  const original = QUESTIONS[catId];
+  const shuffledQuestions = shuffleArray(original);
+  return shuffledQuestions.map(q=>{
+    const order = shuffleArray([0,1,2,3]);        // random new position for each option index
+    const options = order.map(i=>q.options[i]);
+    const correct = order.indexOf(q.c);            // where the correct answer landed after shuffling
+    return {q:q.q, options, c:correct, e:q.e};
+  });
+}
+
+function startQuiz(catId){
+  state = {catId, list: buildQuizList(catId), idx:0, answers:[], timer:null, timeLeft:TOTAL_TIME, locked:false};
+  homeView.classList.add('hidden');
+  resultsView.classList.add('hidden');
+  breakView.classList.add('hidden');
+  finalView.classList.add('hidden');
+  quizView.classList.remove('hidden');
+  let title = CATEGORIES.find(c=>c.id===catId).title;
+  if(fullExamSession){
+    title = `${title} — (${fullExamSession.index+1} من ${fullExamSession.queue.length} — اختبار شامل)`;
+  }
+  document.getElementById('quizTitle').textContent = title;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  clearInterval(state.timer);
+  state.timeLeft = TOTAL_TIME;
+  state.locked = false;
+  const q = state.list[state.idx];
+  const total = state.list.length;
+
+  document.getElementById('qNum').textContent = `السؤال ${toArabicNum(state.idx+1)} من ${toArabicNum(total)}`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('progressFill').style.width = `${(state.idx/total)*100}%`;
+  document.getElementById('progressLabel').textContent = `تقدمك في الاختبار: ${state.idx} من ${total}`;
+
+  const optsWrap = document.getElementById('qOptions');
+  optsWrap.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const b = document.createElement('div');
+    b.className='opt';
+    b.innerHTML = `<span class="bullet">${['أ','ب','ج','د'][i]}</span><span>${opt}</span>`;
+    b.addEventListener('click', ()=> selectAnswer(i));
+    optsWrap.appendChild(b);
+  });
+
+  const explain = document.getElementById('qExplain');
+  explain.classList.remove('show');
+  explain.innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+
+  startTimer();
+}
+
+function toArabicNum(n){
+  const map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  return String(n).split('').map(d=> map[+d] ?? d).join('');
+}
+
+function startTimer(){
+  const ring = document.getElementById('timerRing');
+  const R = 27, C = 2*Math.PI*R;
+  ring.style.strokeDasharray = C;
+  updateRing(1);
+  document.getElementById('timerNum').textContent = state.timeLeft;
+
+  state.timer = setInterval(()=>{
+    state.timeLeft--;
+    document.getElementById('timerNum').textContent = state.timeLeft;
+    updateRing(state.timeLeft/TOTAL_TIME);
+    if(state.timeLeft<=0){
+      clearInterval(state.timer);
+      selectAnswer(-1); // timeout, no answer
+    }
+  },1000);
+
+  function updateRing(frac){
+    ring.style.strokeDashoffset = C*(1-frac);
+    ring.style.stroke = frac>0.5 ? getCss('--good') : (frac>0.25 ? getCss('--gold') : getCss('--bad'));
+  }
+}
+function getCss(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+function selectAnswer(choice){
+  if(state.locked) return;
+  state.locked = true;
+  clearInterval(state.timer);
+  const q = state.list[state.idx];
+  state.answers.push({choice, correct:q.c});
+
+  const opts = document.querySelectorAll('#qOptions .opt');
+  opts.forEach((el,i)=>{
+    el.classList.add('disabled');
+    if(i===q.c) el.classList.add('correct');
+    if(choice===i && i!==q.c) el.classList.add('wrong');
+  });
+
+  const explain = document.getElementById('qExplain');
+  explain.innerHTML = `<b>الشرح:</b> ${q.e}`;
+  explain.classList.add('show');
+
+  document.getElementById('nextBtn').style.display='inline-flex';
+}
+
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  if(state.idx < state.list.length-1){
+    state.idx++;
+    renderQuestion();
+  }else{
+    showResults();
+  }
+});
+
+document.getElementById('quitLink').addEventListener('click', ()=>{
+  clearInterval(state.timer);
+  clearInterval(state.breakTimer);
+  fullExamSession = null;
+  quizView.classList.add('hidden');
+  breakView.classList.add('hidden');
+  finalView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+});
+
+/* ================= RESULTS ================= */
+function showResults(){
+  clearInterval(state.timer);
+  quizView.classList.add('hidden');
+
+  let correct=0, wrong=0, skip=0;
+  state.answers.forEach(a=>{
+    if(a.choice===-1) skip++;
+    else if(a.choice===a.correct) correct++;
+    else wrong++;
+  });
+  const total = state.list.length;
+  const pct = Math.round((correct/total)*100);
+
+  /* ---- chained full-exam mode: skip the per-category screen, go to break/final ---- */
+  if(fullExamSession){
+    fullExamSession.overallCorrect += correct;
+    fullExamSession.overallTotal += total;
+    fullExamSession.perCat.push({catId: state.catId, correct, total, pct});
+    fullExamSession.index++;
+
+    if(fullExamSession.index < fullExamSession.queue.length){
+      showBreak(correct, total, pct);
+    }else{
+      showFinalResults();
+    }
+    return;
+  }
+
+  /* ---- normal single-category results ---- */
+  resultsView.classList.remove('hidden');
+  document.getElementById('contactPrompt').classList.remove('hidden');
+  document.getElementById('scorePct').textContent = pct+'%';
+  document.getElementById('scoreWord').textContent = pct>=85 ? 'ممتاز' : pct>=70 ? 'جيد جدًا' : pct>=50 ? 'مقبول' : 'حاول مرة أخرى';
+  document.getElementById('resTitle').textContent = `نتيجتك في درس: ${CATEGORIES.find(c=>c.id===state.catId).title}`;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statSkip').textContent = skip;
+
+  renderReview();
+}
+
+function renderReview(){
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = '<h3>مراجعة الإجابات</h3>';
+  state.list.forEach((q,i)=>{
+    const a = state.answers[i];
+    const ok = a.choice===a.correct;
+    const div = document.createElement('div');
+    div.className = 'rev-item ' + (ok?'ok':'no');
+    div.innerHTML = `
+      <div class="rq">${toArabicNum(i+1)}. ${q.q}</div>
+      <div class="ra">إجابتك: ${a.choice===-1 ? '⏱ لم تتم الإجابة (انتهى الوقت)' : q.options[a.choice]}</div>
+      ${!ok ? `<div class="ra">الإجابة الصحيحة: ${q.options[q.c]}</div>`:''}
+      <div class="re"><b>الشرح:</b> ${q.e}</div>
+    `;
+    reviewList.appendChild(div);
+  });
+}
+
+document.getElementById('retryBtn').addEventListener('click', ()=> startQuiz(state.catId));
+document.getElementById('homeBtn').addEventListener('click', ()=>{
+  fullExamSession = null;
+  resultsView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+});
+
+/* ================= BREAK / INTERMISSION (mandatory 1 minute) ================= */
+function showBreak(correct, total, pct){
+  quizView.classList.add('hidden');
+  breakView.classList.remove('hidden');
+
+  const finishedTitle = CATEGORIES.find(c=>c.id===state.catId).title;
+  const nextCat = CATEGORIES.find(c=>c.id===fullExamSession.queue[fullExamSession.index]);
+  document.getElementById('breakPrevScore').textContent = `نتيجتك في درس «${finishedTitle}»: ${correct} من ${total} (${pct}%)`;
+  document.getElementById('breakNextTitle').textContent = `يبدأ الآن: ${nextCat.icon} ${nextCat.title}`;
+
+  speakText("صلِّ على النبي محمد");
+
+  const ring = document.getElementById('breakRing');
+  const R = 65, C = 2*Math.PI*R;
+  ring.style.strokeDasharray = C;
+  let left = BREAK_SECONDS;
+  document.getElementById('breakNum').textContent = left;
+  ring.style.strokeDashoffset = 0;
+
+  clearInterval(state.breakTimer);
+  state.breakTimer = setInterval(()=>{
+    left--;
+    document.getElementById('breakNum').textContent = left;
+    ring.style.strokeDashoffset = C*(1-left/BREAK_SECONDS);
+    if(left<=0){
+      clearInterval(state.breakTimer);
+      startQuiz(fullExamSession.queue[fullExamSession.index]);
+    }
+  },1000);
+}
+
+/* ================= FINAL COMBINED RESULTS (chained exam) ================= */
+function showFinalResults(){
+  breakView.classList.add('hidden');
+  finalView.classList.remove('hidden');
+  document.getElementById('contactPromptFinal').classList.remove('hidden');
+
+  const {overallCorrect, overallTotal, perCat} = fullExamSession;
+  const pct = Math.round((overallCorrect/overallTotal)*100);
+  const passed = pct >= PASS_THRESHOLD;
+
+  const stamp = document.getElementById('finalStamp');
+  stamp.classList.remove('pass','fail');
+  stamp.classList.add(passed ? 'pass' : 'fail');
+  document.getElementById('finalPct').textContent = pct+'%';
+  document.getElementById('finalWord').textContent = 'النتيجة الإجمالية';
+
+  const passMsg = document.getElementById('finalPassMsg');
+  passMsg.classList.remove('pass','fail');
+  passMsg.classList.add(passed ? 'pass' : 'fail');
+  passMsg.textContent = passed
+    ? `🎉 مبروك! لقد تم اجتياز الاختبار الشامل بنسبة ${pct}% (الحد الأدنى للنجاح 75%)`
+    : `😔 للأسف لم يتم اجتياز الحد الأدنى للنجاح — نسبتك ${pct}% وكانت المطلوبة 75% فأكثر. حاول مرة أخرى!`;
+
+  document.getElementById('finalCorrect').textContent = overallCorrect;
+  document.getElementById('finalWrong').textContent = overallTotal-overallCorrect;
+  document.getElementById('finalTotal').textContent = overallTotal;
+
+  const breakdown = document.getElementById('finalBreakdown');
+  breakdown.innerHTML = '';
+  perCat.forEach(r=>{
+    const cat = CATEGORIES.find(c=>c.id===r.catId);
+    const ok = r.pct>=50;
+    const row = document.createElement('div');
+    row.className = 'cat-row ' + (ok?'ok':'no');
+    row.innerHTML = `<span class="cname">${cat.icon} ${cat.title}</span><span class="cpct">${r.correct}/${r.total} — ${r.pct}%</span>`;
+    breakdown.appendChild(row);
+  });
+}
+
+document.getElementById('retryFullBtn').addEventListener('click', startFullExam);
+document.getElementById('ctaNoThanks').addEventListener('click', ()=>{
+  document.getElementById('contactPrompt').classList.add('hidden');
+});
+document.getElementById('ctaNoThanksFinal').addEventListener('click', ()=>{
+  document.getElementById('contactPromptFinal').classList.add('hidden');
+});
+document.getElementById('homeFromFinalBtn').addEventListener('click', ()=>{
+  fullExamSession = null;
+  finalView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+});
+</script>
+</body>
+</html>
